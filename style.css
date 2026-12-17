@@ -41,6 +41,7 @@ a {
   text-decoration: none;
 }
 
+/* HEADER */
 .site-header {
   height: 76px;
   padding: 0 5%;
@@ -113,6 +114,7 @@ a {
   border-radius: 2px;
 }
 
+/* SIDE MENU */
 .menu-overlay {
   position: fixed;
   inset: 0;
@@ -177,7 +179,7 @@ a {
   color: var(--mint-dark);
 }
 
-/* 通用頁面切換 */
+/* PAGE SWITCHING */
 .page {
   display: none;
 }
@@ -188,10 +190,17 @@ a {
 }
 
 @keyframes pageFade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+/* COMMON SECTIONS */
 .section-wrap {
   width: min(1120px, 88%);
   margin: 0 auto;
@@ -229,7 +238,7 @@ a {
   font-weight: 900;
 }
 
-/* 圖片空白預留區 */
+/* IMAGE PLACEHOLDERS */
 .image-placeholder {
   display: block;
   width: 100%;
@@ -238,12 +247,17 @@ a {
   overflow: hidden;
 }
 
-/* 首頁主視覺 */
+/* HERO */
 .hero {
   min-height: 620px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(120deg, #e4faf7 0%, #e8f5ff 55%, #fff0f6 100%);
+  background: linear-gradient(
+    120deg,
+    #e4faf7 0%,
+    #e8f5ff 55%,
+    #fff0f6 100%
+  );
   display: flex;
   align-items: center;
   padding: 70px 8%;
@@ -291,32 +305,8 @@ a {
   height: 76%;
   right: 7%;
   top: 12%;
-  aspect-ratio: auto;
   background: rgba(255, 255, 255, 0.38);
   border-color: rgba(120, 177, 180, 0.55);
-}
-
-.hero-decoration {
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.decoration-one {
-  width: 250px;
-  height: 250px;
-  background: var(--pink);
-  right: -70px;
-  top: -90px;
-}
-
-.decoration-two {
-  width: 170px;
-  height: 170px;
-  background: var(--blue);
-  left: 38%;
-  bottom: -90px;
 }
 
 .scroll-indicator {
@@ -448,24 +438,39 @@ a {
   font-weight: 700;
 }
 
-.miku .character-image { border-bottom: 5px solid #5ed4c7; }
-.rin .character-image { border-bottom: 5px solid #f2d36e; }
-.len .character-image { border-bottom: 5px solid #edc94d; }
-.luka .character-image { border-bottom: 5px solid #e99ab9; }
-.meiko .character-image { border-bottom: 5px solid #df7d78; }
-.kaito .character-image { border-bottom: 5px solid #7daee8; }
+.miku .character-image {
+  border-bottom: 5px solid #5ed4c7;
+}
 
-/* THEME SONG */
+.rin .character-image {
+  border-bottom: 5px solid #f2d36e;
+}
+
+.len .character-image {
+  border-bottom: 5px solid #edc94d;
+}
+
+.luka .character-image {
+  border-bottom: 5px solid #e99ab9;
+}
+
+.meiko .character-image {
+  border-bottom: 5px solid #df7d78;
+}
+
+.kaito .character-image {
+  border-bottom: 5px solid #7daee8;
+}
+
+/* THEME SONG：純文字版，沒有圓圈 */
 .theme-section {
   background: linear-gradient(110deg, #e3f8f5, #eaf4ff);
-  overflow: hidden;
 }
 
 .theme-content {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 30px;
+  justify-content: flex-start;
 }
 
 .theme-content h2 {
@@ -480,34 +485,7 @@ a {
   font-size: 13px;
 }
 
-.theme-disc {
-  flex: 0 0 190px;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    #b9e9e2 0,
-    #b9e9e2 3px,
-    #d9f4ef 4px,
-    #d9f4ef 7px
-  );
-  display: grid;
-  place-items: center;
-}
-
-.theme-disc span {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: white;
-  color: var(--mint-dark);
-  font-size: 25px;
-}
-
-/* MAIN VISUAL */
+/* HOME MAIN VISUAL */
 .main-visual-section {
   padding-bottom: 120px;
 }
@@ -518,7 +496,7 @@ a {
   background: #f5f8f8;
 }
 
-/* 子頁共用 */
+/* SUBPAGE HERO */
 .subpage-hero {
   min-height: 300px;
   padding: 75px 8%;
@@ -527,7 +505,12 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(120deg, #e2f8f5, #eaf4ff, #fff0f6);
+  background: linear-gradient(
+    120deg,
+    #e2f8f5,
+    #eaf4ff,
+    #fff0f6
+  );
 }
 
 .subpage-hero h1 {
@@ -605,30 +588,57 @@ a {
 }
 
 /* SPECIAL */
-.special-card {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: center;
-  gap: 35px;
-  margin-top: 35px;
-  padding-bottom: 35px;
-  border-bottom: 1px solid var(--line);
+.special-section {
+  padding-top: 75px;
+  padding-bottom: 75px;
 }
 
-.special-image {
+/* SPECIAL - MAIN VISUAL：一張大圖 */
+.special-main-image {
   width: 100%;
   aspect-ratio: 16 / 9;
+  background: #f5f8f8;
   border-radius: 8px;
 }
 
-.special-card-text h3 {
-  font-size: 22px;
+/* SPECIAL - GALLERY：四張圖 */
+.gallery-section {
+  background: var(--pale);
 }
 
-.special-card-text p:last-child {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.gallery-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f5f8f8;
+  border-radius: 8px;
+}
+
+/* SPECIAL - COSTUME DESIGN：兩張圖 */
+.costume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.costume-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #f5f8f8;
+  border-radius: 8px;
+}
+
+.costume-item p {
+  margin-top: 14px;
+  color: var(--mint-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 /* FOOTER */
@@ -667,7 +677,7 @@ a {
   cursor: pointer;
 }
 
-/* 平板 */
+/* TABLET */
 @media (max-width: 900px) {
   .goods-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -687,7 +697,7 @@ a {
   }
 }
 
-/* 手機 */
+/* MOBILE */
 @media (max-width: 600px) {
   body {
     padding-top: 66px;
@@ -699,7 +709,7 @@ a {
   }
 
   .logo-main {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .header-right {
@@ -777,14 +787,6 @@ a {
 
   .theme-content {
     align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .theme-disc {
-    width: 135px;
-    height: 135px;
-    flex-basis: 135px;
-    align-self: center;
   }
 
   .goods-grid {
@@ -792,16 +794,25 @@ a {
     gap: 18px 12px;
   }
 
-  .special-card {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
   .subpage-hero {
     min-height: 240px;
   }
+
+  .special-section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .gallery-grid {
+    gap: 12px;
+  }
+
+  .costume-grid {
+    gap: 14px;
+  }
 }
 
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
