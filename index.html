@@ -1,335 +1,345 @@
 
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGICAL MIRAI</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAGICAL MIRAI fan-made website project">
+  <title>MAGICAL MIRAI 20XX</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- HEADER -->
-<header class="header">
-    <a href="#" class="logo" onclick="showPage('home')">
-        MAGICAL MIRAI<span> ✦</span>
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <a href="#" class="logo" onclick="showPage('home'); return false;">
+      <span class="logo-small">HATSUNE MIKU</span>
+      <span class="logo-main">MAGICAL MIRAI</span>
     </a>
 
-    <button class="menu-button" onclick="toggleMenu()">
-        ☰
-    </button>
-</header>
+    <div class="header-right">
+      <select id="languageSelect" aria-label="Select language">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+      </select>
 
-<!-- SIDE MENU -->
-<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+      <button class="menu-button" id="menuButton"
+        aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
 
-<aside class="side-menu" id="sideMenu">
-    <button class="close-button" onclick="toggleMenu()">✕</button>
+  <!-- 側邊選單 -->
+  <div class="menu-overlay" id="menuOverlay"></div>
 
-    <p class="menu-label" data-i18n="menu">MENU</p>
+  <nav class="side-menu" id="sideMenu">
+    <button class="close-menu" id="closeMenu" aria-label="Close menu">×</button>
+    <p class="menu-label">MENU</p>
+    <a href="#" onclick="showPage('home'); return false;">HOME</a>
+    <a href="#" onclick="showPage('info'); return false;">INFO</a>
+    <a href="#" onclick="showPage('goods'); return false;">GOODS</a>
+    <a href="#" onclick="showPage('special'); return false;">SPECIAL</a>
+  </nav>
 
-    <button class="nav-button" onclick="navigate('home')">HOME</button>
-    <button class="nav-button" onclick="navigate('info')">INFO</button>
-    <button class="nav-button" onclick="navigate('goods')">GOODS</button>
-    <button class="nav-button" onclick="navigate('special')">SPECIAL</button>
+  <main>
 
-    <div class="menu-divider"></div>
+    <!-- ================= HOME ================= -->
+    <div class="page active" id="home">
 
-    <p class="menu-label" data-i18n="language">LANGUAGE</p>
+      <!-- 首頁主視覺：圖片預留區 -->
+      <section class="hero">
+        <div class="hero-decoration decoration-one"></div>
+        <div class="hero-decoration decoration-two"></div>
 
-    <div class="language-list">
-        <button class="lang-button active" onclick="changeLanguage('ja')">日本語</button>
-        <button class="lang-button" onclick="changeLanguage('en')">ENGLISH</button>
-        <button class="lang-button" onclick="changeLanguage('zh-CN')">简体中文</button>
-        <button class="lang-button" onclick="changeLanguage('zh-TW')">繁體中文</button>
+        <div class="hero-content">
+          <p class="hero-kicker">HATSUNE MIKU</p>
+          <h1>MAGICAL<br>MIRAI</h1>
+          <p class="hero-subtitle">FUTURE IS HERE</p>
+          <p class="hero-year">20XX</p>
+        </div>
+
+        <div class="image-placeholder hero-image"
+          aria-label="首頁主視覺圖片預留區"></div>
+
+        <a href="#news" class="scroll-indicator">SCROLL ↓</a>
+      </section>
+
+      <!-- NEWS -->
+      <section class="news-section section-wrap" id="news">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div>
+            <p class="section-kicker">LATEST INFORMATION</p>
+            <h2>NEWS</h2>
+          </div>
+        </div>
+
+        <div class="news-list">
+          <article class="news-item">
+            <time>20XX.00.00</time>
+            <span class="news-tag">INFO</span>
+            <p>Information will be announced soon.</p>
+            <span class="news-arrow">↗</span>
+          </article>
+          <article class="news-item">
+            <time>20XX.00.00</time>
+            <span class="news-tag">EVENT</span>
+            <p>Event details coming soon.</p>
+            <span class="news-arrow">↗</span>
+          </article>
+          <article class="news-item">
+            <time>20XX.00.00</time>
+            <span class="news-tag">GOODS</span>
+            <p>New goods information.</p>
+            <span class="news-arrow">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- EVENT SCHEDULE -->
+      <section class="schedule-section">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div>
+              <p class="section-kicker">JOIN THE FUTURE</p>
+              <h2>EVENT SCHEDULE</h2>
+            </div>
+          </div>
+
+          <div class="schedule-grid">
+            <article class="schedule-card">
+              <p class="schedule-city">TOKYO</p>
+              <p class="schedule-date">00.00 — 00.00</p>
+              <p class="schedule-place">Event Venue</p>
+            </article>
+            <article class="schedule-card">
+              <p class="schedule-city">OSAKA</p>
+              <p class="schedule-date">00.00 — 00.00</p>
+              <p class="schedule-place">Event Venue</p>
+            </article>
+            <article class="schedule-card">
+              <p class="schedule-city">FUTURE</p>
+              <p class="schedule-date">COMING SOON</p>
+              <p class="schedule-place">More information soon</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIRTUAL SINGERS -->
+      <section class="singers-section section-wrap">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <div>
+            <p class="section-kicker">MEET THE SINGERS</p>
+            <h2>VIRTUAL SINGERS</h2>
+          </div>
+        </div>
+
+        <div class="character-grid">
+          <article class="character-card miku">
+            <div class="image-placeholder character-image"
+              aria-label="初音未來圖片預留區"></div>
+            <h3>初音未來</h3>
+            <p>HATSUNE MIKU</p>
+          </article>
+
+          <article class="character-card rin">
+            <div class="image-placeholder character-image"
+              aria-label="鏡音鈴圖片預留區"></div>
+            <h3>鏡音鈴</h3>
+            <p>KAGAMINE RIN</p>
+          </article>
+
+          <article class="character-card len">
+            <div class="image-placeholder character-image"
+              aria-label="鏡音連圖片預留區"></div>
+            <h3>鏡音連</h3>
+            <p>KAGAMINE LEN</p>
+          </article>
+
+          <article class="character-card luka">
+            <div class="image-placeholder character-image"
+              aria-label="巡音流歌圖片預留區"></div>
+            <h3>巡音流歌</h3>
+            <p>MEGURINE LUKA</p>
+          </article>
+
+          <article class="character-card meiko">
+            <div class="image-placeholder character-image"
+              aria-label="MEIKO圖片預留區"></div>
+            <h3>MEIKO</h3>
+            <p>MEIKO</p>
+          </article>
+
+          <article class="character-card kaito">
+            <div class="image-placeholder character-image"
+              aria-label="KAITO圖片預留區"></div>
+            <h3>KAITO</h3>
+            <p>KAITO</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- THEME SONG -->
+      <section class="theme-section">
+        <div class="section-wrap theme-content">
+          <div>
+            <p class="section-kicker">MUSIC CONNECTS US</p>
+            <h2>THEME SONG</h2>
+            <p class="theme-description">
+              A new sound, a new story.<br>
+              Theme song information coming soon.
+            </p>
+          </div>
+          <div class="theme-disc" aria-hidden="true">
+            <span>♪</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN VISUAL -->
+      <section class="main-visual-section section-wrap">
+        <div class="section-heading">
+          <span class="section-number">04</span>
+          <div>
+            <p class="section-kicker">THE WORLD OF MAGICAL MIRAI</p>
+            <h2>MAIN VISUAL</h2>
+          </div>
+        </div>
+        <div class="image-placeholder main-visual-image"
+          aria-label="Main Visual 圖片預留區"></div>
+      </section>
+
     </div>
 
-    <p class="menu-footer">MAGICAL MIRAI ✦</p>
-</aside>
-
-
-<!-- HOME PAGE -->
-<main id="home" class="page active">
-
-    <!-- MAIN VISUAL -->
-    <section class="hero">
-        <div class="hero-content">
-            <p class="hero-small" data-i18n="heroSmall">
-                初音ミク ✦ LIVE & CREATE
-            </p>
-
-            <h1>MAGICAL<br>MIRAI</h1>
-
-            <p class="hero-description" data-i18n="heroDesc">
-                未来へつなぐ、音楽の魔法。
-            </p>
-
-            <a href="#schedule" class="hero-button" data-i18n="discover">
-                DISCOVER MORE ↓
-            </a>
-        </div>
-
-        <div class="hero-circle"></div>
-        <div class="hero-star star1">✦</div>
-        <div class="hero-star star2">✧</div>
-        <div class="hero-star star3">✦</div>
-    </section>
-
-
-    <!-- SCHEDULE -->
-    <section id="schedule" class="content-section">
-        <div class="section-heading">
-            <span>01 / EVENT</span>
-            <h2 data-i18n="scheduleTitle">開催日程</h2>
-            <p data-i18n="scheduleDesc">イベントの開催情報をご紹介します。</p>
-        </div>
-
-        <div class="schedule-grid">
-            <div class="schedule-card">
-                <span>AREA 01</span>
-                <h3>TOKYO</h3>
-                <p data-i18n="tokyoDate">開催日：未定</p>
-                <p data-i18n="tokyoPlace">会場：未定</p>
-            </div>
-
-            <div class="schedule-card">
-                <span>AREA 02</span>
-                <h3>OSAKA</h3>
-                <p data-i18n="osakaDate">開催日：未定</p>
-                <p data-i18n="osakaPlace">会場：未定</p>
-            </div>
-
-            <div class="schedule-card">
-                <span>AREA 03</span>
-                <h3>FUKUOKA</h3>
-                <p data-i18n="fukuokaDate">開催日：未定</p>
-                <p data-i18n="fukuokaPlace">会場：未定</p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- VIRTUAL SINGERS -->
-    <section class="singer-section">
-        <div class="section-heading">
-            <span>02 / CHARACTERS</span>
-            <h2>VIRTUAL SINGERS</h2>
-            <p data-i18n="singerDesc">
-                バーチャル・シンガーたちをご紹介。
-            </p>
-        </div>
-
-        <div class="singer-grid">
-            <div class="singer-card miku">
-                <div class="singer-icon">01</div>
-                <h3>HATSUNE MIKU</h3>
-                <p>初音ミク</p>
-            </div>
-
-            <div class="singer-card rin">
-                <div class="singer-icon">02</div>
-                <h3>KAGAMINE RIN</h3>
-                <p>鏡音リン</p>
-            </div>
-
-            <div class="singer-card len">
-                <div class="singer-icon">03</div>
-                <h3>KAGAMINE LEN</h3>
-                <p>鏡音レン</p>
-            </div>
-
-            <div class="singer-card luka">
-                <div class="singer-icon">04</div>
-                <h3>MEGURINE LUKA</h3>
-                <p>巡音ルカ</p>
-            </div>
-
-            <div class="singer-card kaito">
-                <div class="singer-icon">05</div>
-                <h3>KAITO</h3>
-                <p>KAITO</p>
-            </div>
-
-            <div class="singer-card meiko">
-                <div class="singer-icon">06</div>
-                <h3>MEIKO</h3>
-                <p>MEIKO</p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- THEME SONG -->
-    <section class="theme-section">
-        <div class="theme-content">
-            <span>03 / MUSIC</span>
-            <h2>THEME SONG</h2>
-            <p data-i18n="themeDesc">
-                イベントを彩るテーマソング。
-            </p>
-
-            <div class="music-box">
-                <div class="music-disc">♪</div>
-                <div>
-                    <h3>THEME SONG</h3>
-                    <p data-i18n="songName">楽曲情報は後日公開</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- MAIN VISUAL -->
-    <section class="visual-section">
-        <div class="section-heading">
-            <span>04 / ARTWORK</span>
-            <h2>MAIN VISUAL</h2>
-            <p data-i18n="visualDesc">
-                メインビジュアルをご紹介。
-            </p>
-        </div>
-
-        <div class="visual-placeholder">
-            <div class="visual-text">
-                <p>MAGICAL MIRAI</p>
-                <h2>MAIN<br>VISUAL</h2>
-                <span>ARTWORK COLLECTION</span>
-            </div>
-        </div>
-    </section>
-
-</main>
-
-
-<!-- INFO PAGE -->
-<main id="info" class="page">
-    <section class="subpage-hero">
-        <span>INFORMATION</span>
+    <!-- ================= INFO ================= -->
+    <div class="page subpage" id="info">
+      <section class="subpage-hero">
+        <p class="section-kicker">EVENT INFORMATION</p>
         <h1>INFO</h1>
-        <p data-i18n="infoDesc">イベントに関するお知らせ</p>
-    </section>
+        <p>活動資訊</p>
+      </section>
 
-    <section class="content-section">
-        <div class="section-heading">
-            <span>INFORMATION</span>
-            <h2 data-i18n="infoTitle">イベント情報</h2>
+      <section class="section-wrap subpage-content">
+        <h2>EVENT INFORMATION</h2>
+        <div class="info-card">
+          <p class="info-label">EVENT DATE</p>
+          <p>20XX.00.00 — 20XX.00.00</p>
         </div>
-
-        <div class="info-item">
-            <span>01</span>
-            <div>
-                <h3 data-i18n="info1">開催概要</h3>
-                <p data-i18n="info1Desc">開催日程・会場などの詳細情報。</p>
-            </div>
+        <div class="info-card">
+          <p class="info-label">VENUE</p>
+          <p>Event venue information coming soon.</p>
         </div>
-
-        <div class="info-item">
-            <span>02</span>
-            <div>
-                <h3 data-i18n="info2">チケット情報</h3>
-                <p data-i18n="info2Desc">チケット販売情報は後日公開。</p>
-            </div>
+        <div class="info-card">
+          <p class="info-label">TICKET</p>
+          <p>Ticket information coming soon.</p>
         </div>
-
-        <div class="info-item">
-            <span>03</span>
-            <div>
-                <h3 data-i18n="info3">アクセス</h3>
-                <p data-i18n="info3Desc">会場へのアクセス情報。</p>
-            </div>
+        <div class="info-card">
+          <p class="info-label">CONTACT</p>
+          <p>Contact information coming soon.</p>
         </div>
-    </section>
-</main>
+      </section>
+    </div>
 
-
-<!-- GOODS PAGE -->
-<main id="goods" class="page">
-    <section class="subpage-hero goods-hero">
-        <span>OFFICIAL MERCHANDISE</span>
+    <!-- ================= GOODS ================= -->
+    <div class="page subpage" id="goods">
+      <section class="subpage-hero">
+        <p class="section-kicker">OFFICIAL ITEMS</p>
         <h1>GOODS</h1>
-        <p data-i18n="goodsDesc">オリジナルグッズをご紹介</p>
-    </section>
+        <p>周邊商品</p>
+      </section>
 
-    <section class="content-section">
-        <div class="section-heading">
-            <span>MERCHANDISE</span>
-            <h2 data-i18n="goodsTitle">OFFICIAL GOODS</h2>
-        </div>
+      <section class="section-wrap subpage-content">
+        <h2>GOODS LINEUP</h2>
 
         <div class="goods-grid">
-            <div class="goods-card">
-                <div class="goods-image">✦</div>
-                <h3>ART T-SHIRT</h3>
-                <p data-i18n="coming">COMING SOON</p>
-            </div>
+          <article class="goods-card">
+            <div class="image-placeholder goods-image"
+              aria-label="商品一圖片預留區"></div>
+            <p class="goods-category">ITEM 01</p>
+            <h3>商品名稱</h3>
+            <p class="goods-description">商品介紹即將公開</p>
+          </article>
 
-            <div class="goods-card">
-                <div class="goods-image">♪</div>
-                <h3>ACRYLIC STAND</h3>
-                <p data-i18n="coming">COMING SOON</p>
-            </div>
+          <article class="goods-card">
+            <div class="image-placeholder goods-image"
+              aria-label="商品二圖片預留區"></div>
+            <p class="goods-category">ITEM 02</p>
+            <h3>商品名稱</h3>
+            <p class="goods-description">商品介紹即將公開</p>
+          </article>
 
-            <div class="goods-card">
-                <div class="goods-image">♡</div>
-                <h3>CAN BADGE</h3>
-                <p data-i18n="coming">COMING SOON</p>
-            </div>
+          <article class="goods-card">
+            <div class="image-placeholder goods-image"
+              aria-label="商品三圖片預留區"></div>
+            <p class="goods-category">ITEM 03</p>
+            <h3>商品名稱</h3>
+            <p class="goods-description">商品介紹即將公開</p>
+          </article>
+
+          <article class="goods-card">
+            <div class="image-placeholder goods-image"
+              aria-label="商品四圖片預留區"></div>
+            <p class="goods-category">ITEM 04</p>
+            <h3>商品名稱</h3>
+            <p class="goods-description">商品介紹即將公開</p>
+          </article>
         </div>
-    </section>
-</main>
+      </section>
+    </div>
 
-
-<!-- SPECIAL PAGE -->
-<main id="special" class="page">
-    <section class="subpage-hero special-hero">
-        <span>EXTRA CONTENT</span>
+    <!-- ================= SPECIAL ================= -->
+    <div class="page subpage" id="special">
+      <section class="subpage-hero">
+        <p class="section-kicker">SPECIAL CONTENT</p>
         <h1>SPECIAL</h1>
-        <p data-i18n="specialDesc">特別なコンテンツをお届け</p>
-    </section>
+        <p>特別企劃</p>
+      </section>
 
-    <section class="content-section">
-        <div class="section-heading">
-            <span>SPECIAL CONTENTS</span>
-            <h2 data-i18n="specialTitle">SPECIAL</h2>
-        </div>
+      <section class="section-wrap subpage-content">
+        <h2>SPECIAL CONTENT</h2>
 
-        <div class="special-grid">
-            <div class="special-card">
-                <span>01</span>
-                <h3>WALLPAPER</h3>
-                <p data-i18n="wallpaper">スペシャル壁紙</p>
-            </div>
+        <article class="special-card">
+          <div class="image-placeholder special-image"
+            aria-label="特別企劃圖片預留區"></div>
+          <div class="special-card-text">
+            <p class="section-kicker">SPECIAL 01</p>
+            <h3>特別企劃名稱</h3>
+            <p>特別企劃內容即將公開。</p>
+          </div>
+        </article>
 
-            <div class="special-card">
-                <span>02</span>
-                <h3>GALLERY</h3>
-                <p data-i18n="gallery">イラストギャラリー</p>
-            </div>
+        <article class="special-card">
+          <div class="image-placeholder special-image"
+            aria-label="特別企劃圖片預留區"></div>
+          <div class="special-card-text">
+            <p class="section-kicker">SPECIAL 02</p>
+            <h3>特別企劃名稱</h3>
+            <p>更多活動內容即將公開。</p>
+          </div>
+        </article>
+      </section>
+    </div>
 
-            <div class="special-card">
-                <span>03</span>
-                <h3>MOVIE</h3>
-                <p data-i18n="movie">スペシャルムービー</p>
-            </div>
-        </div>
-    </section>
-</main>
+  </main>
 
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <a href="#" class="footer-logo" onclick="showPage('home'); return false;">
+      MAGICAL MIRAI
+    </a>
+    <p>UNOFFICIAL FAN-MADE WEBSITE</p>
+    <p class="copyright">© 20XX MAGICAL MIRAI FAN PROJECT</p>
+    <button class="back-to-top" id="backToTop">BACK TO TOP ↑</button>
+  </footer>
 
-<!-- FOOTER -->
-<footer>
-    <h2>MAGICAL MIRAI ✦</h2>
-    <p>HATSUNE MIKU · VIRTUAL SINGERS</p>
-    <p class="copyright">
-        © MAGICAL MIRAI FAN PROJECT
-    </p>
-    <p class="disclaimer" data-i18n="disclaimer">
-        本サイトは非公式のファン制作サイトです。
-    </p>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
