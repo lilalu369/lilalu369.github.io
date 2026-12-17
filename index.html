@@ -4,17 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MAGICAL MIRAI fan-made website project">
-  <title>MAGICAL MIRAI 20XX</title>
+  <meta name="description" content="MAGICAL MIRAI 1139 fan-made website">
+  <title>MAGICAL MIRAI 1139</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 頂部導覽列 -->
+  <!-- HEADER -->
   <header class="site-header">
     <a href="#" class="logo" onclick="showPage('home'); return false;">
       <span class="logo-small">HATSUNE MIKU</span>
-      <span class="logo-main">MAGICAL MIRAI</span>
+      <span class="logo-main">MAGICAL MIRAI 1139</span>
     </a>
 
     <div class="header-right">
@@ -34,7 +34,7 @@
     </div>
   </header>
 
-  <!-- 側邊選單 -->
+  <!-- SIDE MENU -->
   <div class="menu-overlay" id="menuOverlay"></div>
 
   <nav class="side-menu" id="sideMenu">
@@ -51,16 +51,13 @@
     <!-- ================= HOME ================= -->
     <div class="page active" id="home">
 
-      <!-- 首頁主視覺：圖片預留區 -->
+      <!-- HERO：首頁主視覺 -->
       <section class="hero">
-        <div class="hero-decoration decoration-one"></div>
-        <div class="hero-decoration decoration-two"></div>
-
         <div class="hero-content">
           <p class="hero-kicker">HATSUNE MIKU</p>
           <h1>MAGICAL<br>MIRAI</h1>
           <p class="hero-subtitle">FUTURE IS HERE</p>
-          <p class="hero-year">20XX</p>
+          <p class="hero-year">1139</p>
         </div>
 
         <div class="image-placeholder hero-image"
@@ -86,12 +83,14 @@
             <p>Information will be announced soon.</p>
             <span class="news-arrow">↗</span>
           </article>
+
           <article class="news-item">
             <time>20XX.00.00</time>
             <span class="news-tag">EVENT</span>
             <p>Event details coming soon.</p>
             <span class="news-arrow">↗</span>
           </article>
+
           <article class="news-item">
             <time>20XX.00.00</time>
             <span class="news-tag">GOODS</span>
@@ -118,11 +117,13 @@
               <p class="schedule-date">00.00 — 00.00</p>
               <p class="schedule-place">Event Venue</p>
             </article>
+
             <article class="schedule-card">
               <p class="schedule-city">OSAKA</p>
               <p class="schedule-date">00.00 — 00.00</p>
               <p class="schedule-place">Event Venue</p>
             </article>
+
             <article class="schedule-card">
               <p class="schedule-city">FUTURE</p>
               <p class="schedule-date">COMING SOON</p>
@@ -187,7 +188,7 @@
         </div>
       </section>
 
-      <!-- THEME SONG -->
+      <!-- THEME SONG：已移除唱片圓圈 -->
       <section class="theme-section">
         <div class="section-wrap theme-content">
           <div>
@@ -197,9 +198,6 @@
               A new sound, a new story.<br>
               Theme song information coming soon.
             </p>
-          </div>
-          <div class="theme-disc" aria-hidden="true">
-            <span>♪</span>
           </div>
         </div>
       </section>
@@ -213,14 +211,17 @@
             <h2>MAIN VISUAL</h2>
           </div>
         </div>
+
         <div class="image-placeholder main-visual-image"
-          aria-label="Main Visual 圖片預留區"></div>
+          aria-label="首頁 Main Visual 圖片預留區"></div>
       </section>
 
     </div>
 
+
     <!-- ================= INFO ================= -->
     <div class="page subpage" id="info">
+
       <section class="subpage-hero">
         <p class="section-kicker">EVENT INFORMATION</p>
         <h1>INFO</h1>
@@ -229,18 +230,22 @@
 
       <section class="section-wrap subpage-content">
         <h2>EVENT INFORMATION</h2>
+
         <div class="info-card">
           <p class="info-label">EVENT DATE</p>
           <p>20XX.00.00 — 20XX.00.00</p>
         </div>
+
         <div class="info-card">
           <p class="info-label">VENUE</p>
           <p>Event venue information coming soon.</p>
         </div>
+
         <div class="info-card">
           <p class="info-label">TICKET</p>
           <p>Ticket information coming soon.</p>
         </div>
+
         <div class="info-card">
           <p class="info-label">CONTACT</p>
           <p>Contact information coming soon.</p>
@@ -248,8 +253,10 @@
       </section>
     </div>
 
+
     <!-- ================= GOODS ================= -->
     <div class="page subpage" id="goods">
+
       <section class="subpage-hero">
         <p class="section-kicker">OFFICIAL ITEMS</p>
         <h1>GOODS</h1>
@@ -295,49 +302,100 @@
       </section>
     </div>
 
+
     <!-- ================= SPECIAL ================= -->
     <div class="page subpage" id="special">
+
       <section class="subpage-hero">
         <p class="section-kicker">SPECIAL CONTENT</p>
         <h1>SPECIAL</h1>
         <p>特別企劃</p>
       </section>
 
-      <section class="section-wrap subpage-content">
-        <h2>SPECIAL CONTENT</h2>
-
-        <article class="special-card">
-          <div class="image-placeholder special-image"
-            aria-label="特別企劃圖片預留區"></div>
-          <div class="special-card-text">
-            <p class="section-kicker">SPECIAL 01</p>
-            <h3>特別企劃名稱</h3>
-            <p>特別企劃內容即將公開。</p>
+      <!-- 01 MAIN VISUAL：一張圖 -->
+      <section class="section-wrap special-section">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div>
+            <p class="section-kicker">SPECIAL ILLUSTRATION</p>
+            <h2>MAIN VISUAL</h2>
           </div>
-        </article>
+        </div>
 
-        <article class="special-card">
-          <div class="image-placeholder special-image"
-            aria-label="特別企劃圖片預留區"></div>
-          <div class="special-card-text">
-            <p class="section-kicker">SPECIAL 02</p>
-            <h3>特別企劃名稱</h3>
-            <p>更多活動內容即將公開。</p>
-          </div>
-        </article>
+        <div class="image-placeholder special-main-image"
+          aria-label="Special Main Visual 圖片預留區"></div>
       </section>
+
+      <!-- 02 GALLERY：四張圖 -->
+      <section class="gallery-section">
+        <div class="section-wrap special-section">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div>
+              <p class="section-kicker">PHOTO COLLECTION</p>
+              <h2>GALLERY</h2>
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <div class="image-placeholder gallery-image"
+              aria-label="Gallery 圖片 1 預留區"></div>
+
+            <div class="image-placeholder gallery-image"
+              aria-label="Gallery 圖片 2 預留區"></div>
+
+            <div class="image-placeholder gallery-image"
+              aria-label="Gallery 圖片 3 預留區"></div>
+
+            <div class="image-placeholder gallery-image"
+              aria-label="Gallery 圖片 4 預留區"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 衣裝設計：兩張圖 -->
+      <section class="section-wrap special-section">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <div>
+            <p class="section-kicker">CHARACTER COSTUME</p>
+            <h2>衣裝設計</h2>
+          </div>
+        </div>
+
+        <div class="costume-grid">
+          <div class="costume-item">
+            <div class="image-placeholder costume-image"
+              aria-label="衣裝設計圖片 1 預留區"></div>
+            <p>COSTUME DESIGN 01</p>
+          </div>
+
+          <div class="costume-item">
+            <div class="image-placeholder costume-image"
+              aria-label="衣裝設計圖片 2 預留區"></div>
+            <p>COSTUME DESIGN 02</p>
+          </div>
+        </div>
+      </section>
+
     </div>
 
   </main>
 
-  <!-- 頁尾 -->
+
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <a href="#" class="footer-logo" onclick="showPage('home'); return false;">
-      MAGICAL MIRAI
+    <a href="#" class="footer-logo"
+      onclick="showPage('home'); return false;">
+      MAGICAL MIRAI 1139
     </a>
+
     <p>UNOFFICIAL FAN-MADE WEBSITE</p>
-    <p class="copyright">© 20XX MAGICAL MIRAI FAN PROJECT</p>
-    <button class="back-to-top" id="backToTop">BACK TO TOP ↑</button>
+    <p class="copyright">© 1139 MAGICAL MIRAI FAN PROJECT</p>
+
+    <button class="back-to-top" id="backToTop">
+      BACK TO TOP ↑
+    </button>
   </footer>
 
   <script src="script.js"></script>
