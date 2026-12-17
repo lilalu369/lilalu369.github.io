@@ -439,27 +439,27 @@ a {
 }
 
 .miku .character-image {
-  border-bottom: 5px solid #5ed4c7;
+  border-bottom: 5px solid #39C5BB;
 }
 
 .rin .character-image {
-  border-bottom: 5px solid #f2d36e;
+  border-bottom: 5px solid #FFA500;
 }
 
 .len .character-image {
-  border-bottom: 5px solid #edc94d;
+  border-bottom: 5px solid #FFE211;
 }
 
 .luka .character-image {
-  border-bottom: 5px solid #e99ab9;
+  border-bottom: 5px solid #FAAFBE;
 }
 
 .meiko .character-image {
-  border-bottom: 5px solid #df7d78;
+  border-bottom: 5px solid #D80000;
 }
 
 .kaito .character-image {
-  border-bottom: 5px solid #7daee8;
+  border-bottom: 5px solid #0000FF;
 }
 
 /* THEME SONG：純文字版，沒有圓圈 */
