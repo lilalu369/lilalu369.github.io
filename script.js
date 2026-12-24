@@ -186,26 +186,26 @@ function changeLanguage(language) {
       link.textContent = menuLabels[index];
     }
 
-.language-list {
+  .language-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-}
+    }
 
-.lang-button {
-    padding: 12px 5px;
-    border: 1px solid #bde8e2;
-    border-radius: 8px;
-    background: white;
-    color: #367c7b;
-    font-size: 12px;
-}
+    .lang-button {
+      padding: 12px 5px;
+      border: 1px solid #bde8e2;
+      border-radius: 8px;
+      background: white;
+      color: #367c7b;
+      font-size: 12px;
+  }
 
-.lang-button.active,
-.lang-button:hover {
-    background: #3cc6bd;
-    color: white;
-    border-color: #3cc6bd;
+  .lang-button.active,
+  .lang-button:hover {
+      background: #3cc6bd;
+      color: white;
+      border-color: #3cc6bd;
   });
 
   // NEWS 文字
