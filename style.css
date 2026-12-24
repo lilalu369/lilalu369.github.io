@@ -1,226 +1,829 @@
 
-// ===============================
-// 側邊選單
-// ===============================
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
-const menuButton = document.getElementById("menuButton");
-const closeMenuButton = document.getElementById("closeMenu");
-const sideMenu = document.getElementById("sideMenu");
-const menuOverlay = document.getElementById("menuOverlay");
-
-function openMenu() {
-  sideMenu.classList.add("open");
-  menuOverlay.classList.add("open");
-  menuButton.setAttribute("aria-expanded", "true");
+:root {
+  --mint: #70d9ce;
+  --mint-dark: #39bdb2;
+  --blue: #8ac9e8;
+  --pink: #f5a9c6;
+  --purple: #b7a5e8;
+  --yellow: #f6dc86;
+  --ink: #263d4b;
+  --muted: #71818a;
+  --pale: #f4fbfa;
+  --white: #ffffff;
+  --line: #dcebea;
 }
 
-function closeMenu() {
-  sideMenu.classList.remove("open");
-  menuOverlay.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
+* {
+  box-sizing: border-box;
 }
 
-menuButton.addEventListener("click", openMenu);
-closeMenuButton.addEventListener("click", closeMenu);
-menuOverlay.addEventListener("click", closeMenu);
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding-top: 76px;
+  color: var(--ink);
+  background: var(--white);
+  font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HEADER */
+.site-header {
+  height: 76px;
+  padding: 0 5%;
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-small {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--mint-dark);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.logo-main {
+  font-size: 18px;
+  letter-spacing: 1px;
+  font-weight: 900;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+#languageSelect {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 8px;
+  font-size: 12px;
+}
+
+.menu-button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: var(--mint);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-button span {
+  width: 16px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+}
+
+/* SIDE MENU */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(25, 48, 58, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.side-menu {
+  position: fixed;
+  z-index: 120;
+  top: 0;
+  right: 0;
+  width: min(360px, 85%);
+  height: 100vh;
+  padding: 90px 42px 40px;
+  background: var(--pale);
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.close-menu {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 34px;
+  cursor: pointer;
+}
+
+.menu-label {
+  color: var(--mint-dark);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.side-menu a {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transition: color 0.2s;
+}
+
+.side-menu a:hover {
+  color: var(--mint-dark);
+}
+
+/* PAGE SWITCHING */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: pageFade 0.4s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* COMMON SECTIONS */
+.section-wrap {
+  width: min(1120px, 88%);
+  margin: 0 auto;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+.section-number {
+  color: var(--mint-dark);
+  font-size: 13px;
+  font-weight: 800;
+  padding-top: 9px;
+}
+
+.section-kicker {
+  margin: 0 0 10px;
+  color: var(--mint-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.section-heading h2,
+.subpage-content > h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: 1px;
+  font-weight: 900;
+}
+
+/* IMAGE PLACEHOLDERS */
+.image-placeholder {
+  display: block;
+  width: 100%;
+  background: #f5f8f8;
+  border: 1px dashed #bfd4d2;
+  overflow: hidden;
+}
+
+/* HERO */
+.hero {
+  min-height: 620px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #e4faf7 0%,
+    #e8f5ff 55%,
+    #fff0f6 100%
+  );
+  display: flex;
+  align-items: center;
+  padding: 70px 8%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 42%;
+}
+
+.hero-kicker {
+  color: var(--mint-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  margin: 15px 0;
+  color: var(--ink);
+  font-size: clamp(48px, 7vw, 90px);
+  line-height: 0.92;
+  letter-spacing: -4px;
+  font-weight: 900;
+}
+
+.hero-subtitle {
+  color: var(--mint-dark);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.hero-year {
+  margin-top: 35px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.hero-image {
+  position: absolute;
+  width: 48%;
+  height: 76%;
+  right: 7%;
+  top: 12%;
+  background: rgba(255, 255, 255, 0.38);
+  border-color: rgba(120, 177, 180, 0.55);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 25px;
+  left: 8%;
+  color: var(--mint-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* NEWS */
+.news-section {
+  padding-top: 95px;
+  padding-bottom: 110px;
+}
+
+.news-list {
+  border-top: 1px solid var(--line);
+}
+
+.news-item {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: 120px 75px 1fr 25px;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 5px;
+}
+
+.news-item time {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.news-tag {
+  width: fit-content;
+  padding: 5px 10px;
+  background: #e2f8f4;
+  color: var(--mint-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.news-item p {
+  font-size: 13px;
+}
+
+.news-arrow {
+  color: var(--mint-dark);
+}
+
+/* EVENT SCHEDULE */
+.schedule-section {
+  background: var(--pale);
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.schedule-card {
+  padding: 30px 25px;
+  background: white;
+  border-top: 4px solid var(--mint);
+  box-shadow: 0 8px 25px rgba(44, 91, 100, 0.05);
+}
+
+.schedule-card:nth-child(2) {
+  border-color: var(--pink);
+}
+
+.schedule-card:nth-child(3) {
+  border-color: var(--blue);
+}
+
+.schedule-city {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.schedule-date {
+  color: var(--mint-dark);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.schedule-place {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* VIRTUAL SINGERS */
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 22px;
+}
+
+.character-card {
+  text-align: center;
+}
+
+.character-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  margin-bottom: 17px;
+  background: #f5f8f8;
+}
+
+.character-card h3 {
+  margin: 0 0 7px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.character-card p {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 700;
+
+}  
+
+  .miku .character-image {
+  border-bottom: 5px solid #39C5BB;
+}
+
+.rin .character-image {
+  border-bottom: 5px solid #FFA500;
+}
+
+.len .character-image {
+  border-bottom: 5px solid #FFE211;
+}
+
+.luka .character-image {
+  border-bottom: 5px solid #FAAFBE;
+}
+
+.meiko .character-image {
+  border-bottom: 5px solid #D80000;
+}
+
+.kaito .character-image {
+  border-bottom: 5px solid #0000FF;
+}
 
 
-// ===============================
-// 頁面切換
-// ===============================
+/* THEME SONG：純文字版，沒有圓圈 */
+.theme-section {
+  background: linear-gradient(110deg, #e3f8f5, #eaf4ff);
+}
 
-function showPage(pageName) {
-  const pages = document.querySelectorAll(".page");
+.theme-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
 
-  pages.forEach((page) => {
-    page.classList.remove("active");
-  });
+.theme-content h2 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+}
 
-  const targetPage = document.getElementById(pageName);
+.theme-description {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 13px;
+}
 
-  if (targetPage) {
-    targetPage.classList.add("active");
+/* HOME MAIN VISUAL */
+.main-visual-section {
+  padding-bottom: 120px;
+}
+
+.main-visual-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f5f8f8;
+}
+
+/* SUBPAGE HERO */
+.subpage-hero {
+  min-height: 300px;
+  padding: 75px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(
+    120deg,
+    #e2f8f5,
+    #eaf4ff,
+    #fff0f6
+  );
+}
+
+.subpage-hero h1 {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.subpage-hero > p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.subpage-content {
+  min-height: 500px;
+}
+
+.subpage-content > h2 {
+  margin-bottom: 35px;
+}
+
+/* INFO */
+.info-card {
+  padding: 25px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-label {
+  margin: 0 0 8px;
+  color: var(--mint-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+/* GOODS */
+.goods-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.goods-card {
+  min-width: 0;
+}
+
+.goods-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.goods-category {
+  color: var(--mint-dark);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.goods-card h3 {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.goods-description {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SPECIAL */
+.special-section {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+/* SPECIAL - MAIN VISUAL：一張大圖 */
+.special-main-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f5f8f8;
+  border-radius: 8px;
+}
+
+/* SPECIAL - GALLERY：四張圖 */
+.gallery-section {
+  background: var(--pale);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.gallery-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f5f8f8;
+  border-radius: 8px;
+}
+
+/* SPECIAL - COSTUME DESIGN：兩張圖 */
+.costume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.costume-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #f5f8f8;
+  border-radius: 8px;
+}
+
+.costume-item p {
+  margin-top: 14px;
+  color: var(--mint-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+.site-footer {
+  padding: 55px 20px;
+  text-align: center;
+  background: #263d4b;
+  color: white;
+}
+
+.footer-logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.site-footer p {
+  color: #b8c9ce;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.copyright {
+  margin-top: 25px;
+}
+
+.back-to-top {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border: 1px solid #8cb8b8;
+  border-radius: 30px;
+  color: white;
+  background: transparent;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .goods-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  closeMenu();
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-}
-
-
-// ===============================
-// 回到頁面頂端
-// ===============================
-
-const backToTopButton = document.getElementById("backToTop");
-
-backToTopButton.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
-
-
-// ===============================
-// 語言切換
-// ===============================
-
-const languageSelect = document.getElementById("languageSelect");
-
-const translations = {
-  ja: {
-    news: "NEWS",
-    schedule: "EVENT SCHEDULE",
-    singers: "VIRTUAL SINGERS",
-    theme: "THEME SONG",
-    visual: "MAIN VISUAL",
-    info: "INFO",
-    goods: "GOODS",
-    special: "SPECIAL",
-    newsText: [
-      "最新情報は近日公開予定です。",
-      "イベント詳細は近日公開予定です。",
-      "グッズ情報は近日公開予定です。"
-    ],
-    comingSoon: "近日公開予定"
-  },
-
-  en: {
-    news: "NEWS",
-    schedule: "EVENT SCHEDULE",
-    singers: "VIRTUAL SINGERS",
-    theme: "THEME SONG",
-    visual: "MAIN VISUAL",
-    info: "INFO",
-    goods: "GOODS",
-    special: "SPECIAL",
-    newsText: [
-      "Information will be announced soon.",
-      "Event details coming soon.",
-      "New goods information coming soon."
-    ],
-    comingSoon: "Coming soon"
-  },
-
-  "zh-CN": {
-    news: "最新消息",
-    schedule: "活动日程",
-    singers: "虚拟歌手",
-    theme: "主题曲",
-    visual: "主视觉",
-    info: "活动资讯",
-    goods: "周边商品",
-    special: "特别企划",
-    newsText: [
-      "最新消息即将公开。",
-      "活动详情即将公开。",
-      "周边商品资讯即将公开。"
-    ],
-    comingSoon: "即将公开"
-  },
-
-  "zh-TW": {
-    news: "最新消息",
-    schedule: "活動日程",
-    singers: "虛擬歌手",
-    theme: "主題曲",
-    visual: "主視覺",
-    info: "活動資訊",
-    goods: "周邊商品",
-    special: "特別企劃",
-    newsText: [
-      "最新消息即將公開。",
-      "活動詳情即將公開。",
-      "周邊商品資訊即將公開。"
-    ],
-    comingSoon: "即將公開"
+  .hero {
+    min-height: 540px;
   }
-};
 
+  .hero-content {
+    width: 48%;
+  }
 
-// 切換語言時更新文字
-function changeLanguage(language) {
-  const words = translations[language];
-
-  if (!words) return;
-
-  // 首頁區塊標題
-  const headings = document.querySelectorAll(".section-heading h2");
-
-  headings.forEach((heading) => {
-    const originalText = heading.dataset.originalText ||
-      heading.textContent.trim();
-
-    heading.dataset.originalText = originalText;
-
-    if (originalText === "NEWS") {
-      heading.textContent = words.news;
-    } else if (originalText === "EVENT SCHEDULE") {
-      heading.textContent = words.schedule;
-    } else if (originalText === "VIRTUAL SINGERS") {
-      heading.textContent = words.singers;
-    } else if (originalText === "THEME SONG") {
-      heading.textContent = words.theme;
-    } else if (originalText === "MAIN VISUAL") {
-      heading.textContent = words.visual;
-    }
-  });
-
-  // 側邊選單
-  const menuLinks = document.querySelectorAll(".side-menu a");
-
-  const menuLabels = [
-    "HOME",
-    words.info,
-    words.goods,
-    words.special
-  ];
-
-  menuLinks.forEach((link, index) => {
-    if (index === 0) {
-      link.textContent = "HOME";
-    } else {
-      link.textContent = menuLabels[index];
-    }
-  });
-
-  // NEWS 文字
-  const newsDescriptions = document.querySelectorAll(".news-item p");
-
-  newsDescriptions.forEach((paragraph, index) => {
-    if (words.newsText[index]) {
-      paragraph.textContent = words.newsText[index];
-    }
-  });
-
-  // 子頁標題
-  const infoTitle = document.querySelector("#info .subpage-hero h1");
-  const goodsTitle = document.querySelector("#goods .subpage-hero h1");
-  const specialTitle = document.querySelector("#special .subpage-hero h1");
-
-  if (infoTitle) infoTitle.textContent = words.info;
-  if (goodsTitle) goodsTitle.textContent = words.goods;
-  if (specialTitle) specialTitle.textContent = words.special;
-
-  // 更新瀏覽器頁面語言
-  document.documentElement.lang = language;
-
-  // 儲存使用者選擇的語言
-  localStorage.setItem("selectedLanguage", language);
+  .hero-image {
+    width: 44%;
+    right: 5%;
+  }
 }
 
+/* MOBILE */
+@media (max-width: 600px) {
+  body {
+    padding-top: 66px;
+  }
 
-// 語言選擇事件
-languageSelect.addEventListener("change", (event) => {
-  changeLanguage(event.target.value);
-});
+  .site-header {
+    height: 66px;
+    padding: 0 5%;
+  }
 
+  .logo-main {
+    font-size: 14px;
+  }
 
-// 開啟網站時讀取之前選擇的語言
-const savedLanguage = localStorage.getItem("selectedLanguage") || "ja";
+  .header-right {
+    gap: 8px;
+  }
 
-languageSelect.value = savedLanguage;
-changeLanguage(savedLanguage);
+  #languageSelect {
+    max-width: 105px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 650px;
+    align-items: flex-start;
+    padding: 55px 7%;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 58px;
+  }
+
+  .hero-image {
+    top: auto;
+    bottom: 55px;
+    left: 7%;
+    right: 7%;
+    width: 86%;
+    height: 42%;
+  }
+
+  .scroll-indicator {
+    left: 7%;
+    bottom: 20px;
+  }
+
+  .section-wrap {
+    width: 88%;
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .news-item {
+    grid-template-columns: 90px 55px 1fr;
+    gap: 8px;
+  }
+
+  .news-item p {
+    font-size: 11px;
+  }
+
+  .news-arrow {
+    display: none;
+  }
+
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 14px;
+  }
+
+  .character-card h3 {
+    font-size: 16px;
+  }
+
+  .theme-content {
+    align-items: flex-start;
+  }
+
+  .goods-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+
+  .subpage-hero {
+    min-height: 240px;
+  }
+
+  .special-section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .gallery-grid {
+    gap: 12px;
+  }
+
+  .costume-grid {
+    gap: 14px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
