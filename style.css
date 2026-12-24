@@ -827,3 +827,231 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+/* =============================== */
+/* 首頁全螢幕主視覺 */
+/* =============================== */
+
+#home .hero {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  gap: 0;
+
+  background: #ffffff;
+}
+
+
+/* =============================== */
+/* 全版主視覺圖片區 */
+/* =============================== */
+
+#home .hero-visual {
+  width: 100%;
+
+  height: calc(100vh - 76px);
+
+  min-height: 500px;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+}
+
+
+/* 圖片預留區 */
+
+#home .hero-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background-color: #eef8f7;
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+/* =============================== */
+/* 主視覺下方標題區 */
+/* =============================== */
+
+#home .hero-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 70px 20px 55px;
+
+  text-align: center;
+
+  background: #ffffff;
+}
+
+
+/* HATSUNE MIKU */
+
+#home .hero-kicker {
+  margin: 0 0 15px;
+
+  color: #39bdb2;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.35em;
+}
+
+
+/* MAGICAL MIRAI 主標題 */
+
+#home .hero-content h1 {
+  margin: 0;
+
+  color: #263d4b;
+
+  font-family: "Montserrat", sans-serif;
+
+  font-size: clamp(48px, 8vw, 110px);
+
+  font-weight: 900;
+
+  line-height: 0.95;
+
+  letter-spacing: -0.04em;
+
+  font-style: italic;
+}
+
+
+/* FUTURE IS HERE */
+
+#home .hero-subtitle {
+  margin: 25px 0 0;
+
+  color: #39bdb2;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.35em;
+}
+
+
+/* 1139 */
+
+#home .hero-year {
+  position: static;
+
+  margin: 18px 0 0;
+
+  color: #263d4b;
+
+  font-size: 24px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+}
+
+
+/* =============================== */
+/* 向下滑動提示 */
+/* =============================== */
+
+#home .scroll-indicator {
+  position: static;
+
+  display: block;
+
+  margin: 0;
+  padding: 0 20px 45px;
+
+  color: #39bdb2;
+
+  text-align: center;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  text-decoration: none;
+}
+
+
+#home .scroll-indicator:hover {
+  color: #263d4b;
+}
+
+
+/* =============================== */
+/* 手機版 */
+/* =============================== */
+
+@media (max-width: 768px) {
+
+  #home .hero-visual {
+    height: calc(100vh - 76px);
+
+    min-height: 400px;
+  }
+
+  #home .hero-content {
+    padding: 55px 18px 40px;
+  }
+
+  #home .hero-content h1 {
+    font-size: clamp(42px, 11vw, 72px);
+  }
+
+  #home .hero-kicker {
+    font-size: 11px;
+
+    letter-spacing: 0.25em;
+  }
+
+  #home .hero-subtitle {
+    margin-top: 20px;
+
+    font-size: 11px;
+
+    letter-spacing: 0.25em;
+  }
+
+  #home .hero-year {
+    font-size: 20px;
+  }
+
+  #home .scroll-indicator {
+    padding-bottom: 35px;
+  }
+
+}
