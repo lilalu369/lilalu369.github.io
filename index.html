@@ -44,9 +44,21 @@
     <a href="#" onclick="showPage('info'); return false;">INFO</a>
     <a href="#" onclick="showPage('goods'); return false;">GOODS</a>
     <a href="#" onclick="showPage('special'); return false;">SPECIAL</a>
-  </nav>
+    
+   <div class="menu-divider"></div>
 
-  <main>
+    <p class="menu-label" data-i18n="language">LANGUAGE</p>
+
+    <div class="language-list">
+        <button class="lang-button active" onclick="changeLanguage('ja')">日本語</button>
+        <button class="lang-button" onclick="changeLanguage('en')">ENGLISH</button>
+        <button class="lang-button" onclick="changeLanguage('zh-CN')">简体中文</button>
+        <button class="lang-button" onclick="changeLanguage('zh-TW')">繁體中文</button>
+    </div>
+
+    <p class="menu-footer">MAGICAL MIRAI ✦</p>
+</aside>
+
 
     <!-- ================= HOME ================= -->
     <div class="page active" id="home">
