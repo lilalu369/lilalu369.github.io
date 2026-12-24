@@ -485,6 +485,17 @@ a {
   font-size: 13px;
 }
 
+/* THEME SONG IMAGE */
+
+.theme-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 35px;
+  background: #f5f8f8;
+  border: 1px dashed #bfd4d2;
+  border-radius: 8px;
+}
+
 /* HOME MAIN VISUAL */
 .main-visual-section {
   padding-bottom: 120px;
